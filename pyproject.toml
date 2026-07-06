@@ -1,0 +1,35 @@
+[project]
+name = "agentic-data-analyst"
+version = "0.1.0"
+description = "Agentic Data Analyst for CSV and SQL Insights"
+requires-python = ">=3.10"
+dependencies = [
+    "matplotlib>=3.8.0",
+    "pandas>=2.2.0",
+    "pydantic>=2.7.0",
+    "python-dotenv>=1.0.1",
+    "reportlab>=4.2.0",
+    "seaborn>=0.13.0",
+    "sqlparse>=0.5.0",
+    "streamlit>=1.36.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.2.0",
+    "ruff>=0.5.0",
+]
+
+[tool.ruff]
+line-length = 88
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "ANN", "D"]
+ignore = ["D100", "D104"]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
